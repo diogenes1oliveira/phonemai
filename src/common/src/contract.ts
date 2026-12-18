@@ -1,6 +1,6 @@
 import { oc } from "@orpc/contract";
 import { z } from "zod";
-import { ListPhonemesInput, Phoneme } from "./schemas.ts";
+import { Phoneme } from "./schemas.ts";
 
 /**
  * The single source of truth for the API.
@@ -13,8 +13,7 @@ export const contract = {
 
   phonemes: {
     list: oc
-      .route({ method: "GET", path: "/phonemes", summary: "List phonemes", tags: ["phonemes"] })
-      .input(ListPhonemesInput)
+      .route({ method: "GET", path: "/phonemes", summary: "List vowel phonemes", tags: ["phonemes"] })
       .output(z.array(Phoneme)),
 
     find: oc

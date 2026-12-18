@@ -9,8 +9,8 @@ import { createTanstackQueryUtils } from "@orpc/tanstack-query";
 // Set VITE_API_URL at build time if the API lives on another domain.
 const url = import.meta.env.VITE_API_URL ?? `${window.location.origin}/api`;
 
-/** Typed client: plain async calls, e.g. `await api.phonemes.list({ kind: "vowel" })` */
+/** Typed client: plain async calls, e.g. `await api.phonemes.list()` */
 export const api: ContractRouterClient<Contract> = createORPCClient(new OpenAPILink(contract, { url }));
 
-/** TanStack Query helpers, e.g. `useQuery(orpc.phonemes.list.queryOptions({ input: {} }))` */
+/** TanStack Query helpers, e.g. `useQuery(orpc.phonemes.list.queryOptions())` */
 export const orpc = createTanstackQueryUtils(api);

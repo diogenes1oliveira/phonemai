@@ -22,15 +22,14 @@ afterAll(() => {
   server.close();
 });
 
-test("lists phonemes filtered by kind", async () => {
-  const vowels = await api.phonemes.list({ kind: "vowel" });
-  expect(vowels.length).toBeGreaterThan(0);
-  expect(vowels.every((p) => p.kind === "vowel")).toBe(true);
+test("lists the vowels", async () => {
+  const vowels = await api.phonemes.list();
+  expect(vowels.map((p) => p.symbol)).toEqual(["i", "ɪ", "æ", "ə", "u"]);
 });
 
 test("finds a phoneme by symbol", async () => {
-  const sh = await api.phonemes.find({ symbol: "ʃ" });
-  expect(sh.example).toBe("ship");
+  const ae = await api.phonemes.find({ symbol: "æ" });
+  expect(ae.example).toBe("cat");
 });
 
 test("returns a typed NOT_FOUND error", async () => {

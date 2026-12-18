@@ -10,9 +10,7 @@ export const router = os.router({
   health: os.health.handler(() => ({ ok: true as const, time: new Date().toISOString() })),
 
   phonemes: {
-    list: os.phonemes.list.handler(({ input }) =>
-      input.kind ? phonemes.filter((p) => p.kind === input.kind) : phonemes,
-    ),
+    list: os.phonemes.list.handler(() => phonemes),
 
     find: os.phonemes.find.handler(({ input, errors }) => {
       const phoneme = phonemes.find((p) => p.symbol === input.symbol);

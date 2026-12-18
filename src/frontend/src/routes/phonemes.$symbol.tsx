@@ -16,7 +16,7 @@ function PhonemeDetail() {
   return (
     <article className="detail">
       <Link to="/" className="muted">
-        ← All sounds
+        ← All vowels
       </Link>
       {isPending && <p className="muted">Loading…</p>}
       {error && <p className="error">{error.message}</p>}
@@ -27,7 +27,6 @@ function PhonemeDetail() {
           <p>
             As in <strong>{data.example}</strong> <span className="ipa">{data.exampleIpa}</span>
           </p>
-          <p className="muted">{data.kind}</p>
         </>
       )}
     </article>

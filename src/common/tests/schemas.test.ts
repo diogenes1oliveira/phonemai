@@ -1,24 +1,17 @@
 import { expect, test } from "vite-plus/test";
 import { Phoneme } from "../src/index.ts";
 
+const vowel = {
+  symbol: "æ",
+  description: "near-open front unrounded vowel",
+  example: "cat",
+  exampleIpa: "/kæt/",
+};
+
 test("Phoneme schema accepts a valid phoneme", () => {
-  const result = Phoneme.safeParse({
-    symbol: "ʃ",
-    kind: "consonant",
-    description: "voiceless postalveolar fricative",
-    example: "ship",
-    exampleIpa: "/ʃɪp/",
-  });
-  expect(result.success).toBe(true);
+  expect(Phoneme.safeParse(vowel).success).toBe(true);
 });
 
-test("Phoneme schema rejects an unknown kind", () => {
-  const result = Phoneme.safeParse({
-    symbol: "ʃ",
-    kind: "click",
-    description: "",
-    example: "",
-    exampleIpa: "",
-  });
-  expect(result.success).toBe(false);
+test("Phoneme schema rejects an empty symbol", () => {
+  expect(Phoneme.safeParse({ ...vowel, symbol: "" }).success).toBe(false);
 });

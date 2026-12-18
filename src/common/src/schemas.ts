@@ -1,22 +1,13 @@
 import { z } from "zod";
 
-export const PhonemeKind = z.enum(["vowel", "consonant"]);
-export type PhonemeKind = z.infer<typeof PhonemeKind>;
-
 export const Phoneme = z.object({
-  /** The IPA symbol, e.g. "ʃ" */
+  /** The IPA symbol, e.g. "æ" */
   symbol: z.string().min(1),
-  kind: PhonemeKind,
-  /** Short articulatory description, e.g. "voiceless postalveolar fricative" */
+  /** Short articulatory description, e.g. "near-open front unrounded vowel" */
   description: z.string(),
-  /** An English word containing the sound, e.g. "ship" */
+  /** An English word containing the sound, e.g. "cat" */
   example: z.string(),
-  /** The example word in IPA, e.g. "/ʃɪp/" */
+  /** The example word in IPA, e.g. "/kæt/" */
   exampleIpa: z.string(),
 });
 export type Phoneme = z.infer<typeof Phoneme>;
-
-export const ListPhonemesInput = z.object({
-  kind: PhonemeKind.optional(),
-});
-export type ListPhonemesInput = z.infer<typeof ListPhonemesInput>;
