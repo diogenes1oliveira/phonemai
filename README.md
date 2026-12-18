@@ -1,6 +1,6 @@
 # PhonemAI
 
-Animated, interactive diagrams of your event-driven architecture
+Learn IPA and train your accent with real-time phoneme recognition
 
 ## Features
 

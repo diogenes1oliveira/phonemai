@@ -1,0 +1,47 @@
+packages:
+  - src/*
+
+catalogMode: prefer
+
+# One version of each shared dependency for the whole repo.
+# Packages reference these with "catalog:" in their package.json.
+catalog:
+  "@types/node": ^26.6.5
+  typescript: ^7.0.2
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vite-plus: 1.11.1
+  zod: ^4.6.7
+  "@orpc/contract": ^1.17.4
+  "@orpc/server": ^1.17.4
+  "@orpc/openapi": ^1.17.4
+  "@orpc/openapi-client": ^1.17.4
+  "@orpc/client": ^1.17.4
+  "@orpc/zod": ^1.17.4
+  "@orpc/tanstack-query": ^1.17.4
+  express: ^5.3.0
+  "@types/express": ^5.0.6
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  "@types/react": ^19.3.4
+  "@types/react-dom": ^19.3.0
+  "@vitejs/plugin-react": ^6.3.1
+  "@tanstack/react-query": ^5.108.9
+  "@tanstack/react-router": ^1.171.0
+  "@tanstack/router-plugin": ^1.170.1
+
+overrides:
+  vite@*: "catalog:"
+
+minimumReleaseAgeExclude:
+  - "@voidzero-dev/vite-plus-core@8.4.4001"
+  - "@voidzero-dev/vite-plus-darwin-arm64@1.11.1"
+  - "@voidzero-dev/vite-plus-darwin-x64@1.11.1"
+  - "@voidzero-dev/vite-plus-linux-arm64-gnu@1.11.1"
+  - "@voidzero-dev/vite-plus-linux-arm64-musl@1.11.1"
+  - "@voidzero-dev/vite-plus-linux-x64-gnu@1.11.1"
+  - "@voidzero-dev/vite-plus-linux-x64-musl@1.11.1"
+  - "@voidzero-dev/vite-plus-win32-arm64-msvc@1.11.1"
+  - "@voidzero-dev/vite-plus-win32-x64-msvc@1.11.1"
+  - vite-plus@1.11.1
+  - "@tanstack/query-core@5.108.9"
+  - "@tanstack/react-query@5.108.9"
